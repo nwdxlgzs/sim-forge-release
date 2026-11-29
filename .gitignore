@@ -1,0 +1,12 @@
+*.zip
+*.7z
+*.tar
+*.gz
+*.deb
+*.exe
+*.mp4
+*.webm
+*.mkv
+*.srt
+settings.json
+.env*
