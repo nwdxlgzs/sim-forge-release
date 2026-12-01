@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "stage": "release-closeout-feature-frozen",
   "releaseScope": {
-    "version": "0.1.0-dev.292",
+    "version": "0.1.0-dev.293",
     "date": "2026-12-01",
-    "decision": "CPU distribution; plugin-owned TicTacToe three modes, B input race fix, read-only strategy and reduced redraw; Native deployment heartbeat fix.",
-    "authority": "PLAN.MD section13.311; docs/releases/dev292.md.",
+    "decision": "CPU distribution; block replacement and bidirectional insertion, atomic drop settlement, node/flow gesture cancellation and zoom stability.",
+    "authority": "PLAN.MD sections13.314-13.316; docs/releases/dev293.md.",
     "evidence": "Each immutable archive contains its own validation.json. Repository documentation was reviewed after release; historical reports retain their original input scope.",
     "fullIdeaCompleted": false
   },

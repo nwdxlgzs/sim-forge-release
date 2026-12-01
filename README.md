@@ -4,7 +4,7 @@
 
 以工程为中心的编程与模拟环境：在代码编程、积木编程、节点编程和流程图编程之间协同编辑，连接硬件仿真、舞台创作和 AI 助手。
 
-本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。本次 dev.292 不附介绍视频；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
+本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。本次 dev.293 不附介绍视频；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
 
 [文档目录](docs/README.md) · [使用指南](packaging/USAGE.md) · [舞台与本地 AI](plugin-sources/stage/docs/AI.md) · [版本说明](CHANGELOG.md) · [平台与已知限制](SUPPORT.md) · [发布管理](RELEASING.md)
 
@@ -12,11 +12,11 @@
 
 ## 当前版本
 
-**0.1.0-dev.292 · 2026-12-01，待审核草稿**。四个成品版本一致：Windows x64 ZIP、Windows x64 安装器、Linux x64 ZIP、Linux x64 deb，均采用 CPU AI 运行库。附件与 SHA-256 位于该版本的草稿 Release，公开后才能正常下载；无需下载介绍视频。
+**0.1.0-dev.293 · 2026-12-01，待审核草稿**。Windows x64 ZIP、Windows x64 安装器、Linux x64 ZIP、Linux x64 deb 四个成品版本一致，使用 CPU AI 运行库。附件及 SHA-256 位于同版本草稿 Release，审核发布后才可公开下载。
 
-本次更新掌控板3.0的“井字棋工坊”及部署稳定性：三种对局模式、A/B 操作、按键竞争修复、策略只读扫描和减少重绘。玩法见[示例说明](examples/mpython3/tictactoe/README.md)，详细变化、升级方式和验收边界见[dev.292 发布说明](docs/releases/dev292.md)。
+本次修复积木数值/表达式替换跳动、双向拼接、松手后立即保存与撤销，以及节点/流程图拖动期间缩放和旧手势覆盖编辑的问题。详见[交互说明](docs/visual-editing.md)和[dev.293 发布说明](docs/releases/dev293.md)。掌控板3.0的[井字棋工坊](examples/mpython3/tictactoe/README.md)继续随插件提供。
 
-Windows 已完成实际 CEF、ZIP 搬迁及安装/卸载检查。Linux 完成交叉构建、glibc 2.28 及包内容检查，尚未在 UOS V20E 实际安装运行。已报告的随机卡住尚未完整复现，不将连续测试通过解释为全部偶发问题已排除。
+Windows 已通过四组 CEF 专项、正式 ZIP 搬迁及安装/卸载检查。Linux 已交叉编译，通过 glibc 2.28、归档文件与权限检查，尚未在 UOS V20E 实际安装运行。本次没有重跑实体板、付费模型或全部功能矩阵。
 
 ## 可以做什么
 
@@ -30,7 +30,7 @@ Windows 已完成实际 CEF、ZIP 搬迁及安装/卸载检查。Linux 完成交
 
 ## 开始使用
 
-1. 从已发布的 Release 选择与系统对应的安装包或 ZIP；dev.292 当前仅供仓库所有者在草稿中审核。
+1. 从已发布的 Release 选择与系统对应的安装包或 ZIP；dev.293 当前仅供仓库所有者在草稿中审核。
 2. 安装，或将 ZIP 完整解压至可写目录。Linux ZIP 的启动方式见使用指南。
 3. 新建工程，选择插件目标、模板及父目录；以后打开 `simforge.project.json` 恢复工程。
 4. 编辑后按 **Ctrl+S** 手动保存；**F5** 运行，**Shift+F5** 停止。运行使用开始时冻结的快照。
