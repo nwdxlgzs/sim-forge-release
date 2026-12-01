@@ -47,8 +47,14 @@ driver ZIP does not advertise unimplemented operations, buses or capabilities.
 
 Development output uses the same layout under repository `plugins/`. Hardware
 references remain in `hardware/`; plugin sources remain in `plugin-sources/`.
-Private board references and real firmware backups are never exported. Application
-`hardware-firmware-backup/` is independent and is never migrated by publication.
+Private board references and device-specific backup directories are not exported.
+Only complete Flash recovery images explicitly selected by the hardware firmware
+inventory may enter a hardware ZIP after chip, size and digest validation. This
+does not include photographs, ROM/eFuse dumps or later user backups. New application
+backups live under `plugins/<manifest-id>/hardware-firmware-backup/<backup-id>/`;
+the legacy root-level `hardware-firmware-backup/` remains readable. Neither location
+is retired or moved by plugin publication. Linux deb uses its user-writable
+application data root rather than `/usr/lib/sim-forge` for these mutable files.
 
 `scripts/plugin_layout.mjs` preflights every destination before writing. Export
 and each target runtime have independent captured inventories. Only known old

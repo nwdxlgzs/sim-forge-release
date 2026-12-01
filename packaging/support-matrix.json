@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "stage": "release-closeout-feature-frozen",
+  "releaseScope": {
+    "version": "0.1.0-dev.292",
+    "date": "2026-12-01",
+    "decision": "CPU distribution; plugin-owned TicTacToe three modes, B input race fix, read-only strategy and reduced redraw; Native deployment heartbeat fix.",
+    "authority": "PLAN.MD section13.311; docs/releases/dev292.md.",
+    "evidence": "Each immutable archive contains its own validation.json. Repository documentation was reviewed after release; historical reports retain their original input scope.",
+    "fullIdeaCompleted": false
+  },
+  "hosts": {
+    "windows-x64": {
+      "delivery": [
+        "ZIP",
+        "setup.exe"
+      ],
+      "validation": "Actual software workflows; exact final checks in validation.json",
+      "minimumOs": "Compatibility code retained; this release is not a Windows7 real-host certification."
+    },
+    "linux-x64": {
+      "delivery": [
+        "ZIP",
+        "deb"
+      ],
+      "validation": "Cross-built, archive bytes and direct ELF ABI checked; not installed or run on UOS V20E.",
+      "libc6Minimum": "2.28",
+      "launcher": "Default sandbox and normal GPU; one diagnosed sandbox retry, one tested GPU-blocklist bypass, then SwiftShader software fallback."
+    },
+    "macos-x64": {
+      "delivery": "Source and recipes only",
+      "validation": "No current binary or actual runtime acceptance."
+    },
+    "macos-arm64": {
+      "delivery": "Source and recipes only",
+      "validation": "No current binary or actual runtime acceptance."
+    }
+  },
+  "projects": {
+    "entry": "simforge.project.json; one plugin target per project",
+    "files": "Native granted path management, manual save by default, opt-in autosave, shared20-step file history",
+    "recovery": "Acknowledged drafts are separate from saved files; unacknowledged final input may be lost.",
+    "recentProjects": 5,
+    "settings": "ZIP: application-adjacent settings.json. Linux deb: user application data root under XDG_DATA_HOME/sim-forge/application. Plugin-specific settings stay separate.",
+    "releaseArchiveRetention": 5
+  },
+  "plugins": {
+    "layout": "plugins/<plugin-id>/<main>.zip and plugins/<plugin-id>/extensions/",
+    "ownership": "Targets, examples, controls, language declarations, operation semantics, codecs and runtime adapters belong to plugins.",
+    "integrity": "Projects lock exact package versions and digests; missing or changed packages preserve user data and report unavailability.",
+    "engines": [
+      "MicroPython",
+      "QuickJS-NG",
+      "Lua",
+      "WAMR"
+    ],
+    "wasmedgeShipped": false,
+    "productRequiresHostPythonOrNode": false,
+    "nativeToolchain": "Hash-checked native LLVM archive, prepared lazily when required; no complete C/C++ deployment promise for every board."
+  },
+  "editorBuffers": {
+    "views": [
+      "代码编程",
+      "积木编程",
+      "节点编程",
+      "流程图编程"
+    ],
+    "conversion": "Plugin-declared structured subset through versioned IR; preview, explicit apply, original source retention and stale-input protection.",
+    "source": "Monaco completion, diagnostics, definitions and references depend on the active language service and exact plugin.",
+    "graphics": "Shared program identity, separate layout, detached drafts, function/event management and bounded undo/redo.",
+    "viewports": "Per-project, file and entry in settings.json; navigation does not edit program files.",
+    "knownGaps": [
+      "No arbitrary Python or cross-language lossless conversion.",
+      "C/C++ language tools do not imply all board SDKs or firmware pipelines.",
+      "Lua laboratory support does not imply Lua on every physical board."
+    ]
+  },
+  "simulation": {
+    "defaultVirtualSeconds": 3600,
+    "zeroMeansUnlimited": true,
+    "snapshot": "Immutable captured inputs; later edits do not change an active run. RESET restarts that snapshot only.",
+    "controls": "Start/stop, pause/step/resume, input bindings and manual entries only when declared by the active plugin.",
+    "historyLimit": 20,
+    "network": "Configurable virtual Wi-Fi; permission-scoped real host MQTT/HTTP; external IO is not deterministic replay.",
+    "media": "Opt-in local microphone/system-audio/camera-derived inputs; no automated physical capture acceptance in this release.",
+    "knownGaps": [
+      "No MCU, electrical or bus timing fidelity.",
+      "Stage collision is oriented rectangles, not alpha-pixel collision.",
+      "Scratch import and extensions remain explicit supported subsets.",
+      "Display fonts and dimensions are approximations where real firmware differs."
+    ]
+  },
+  "devices": {
+    "gate": "Matching verified complete built-in Flash permits a deployment preview; otherwise a complete verified device backup is required.",
+    "backupLocation": "plugins/<plugin-id>/hardware-firmware-backup/<backup-id>/; legacy application-adjacent backup remains readable.",
+    "readAreas": [
+      "Flash",
+      "ROM",
+      "eFuse"
+    ],
+    "ownership": "Terminal, backup and deployment coordinate exclusive serial access; unknown results are queried before another write.",
+    "physicalEvidence": "dev292: mPython3 Native script upload of nine files with remote hashes and display checks; thirty on-device games with RAM-injected button inputs. This does not certify mechanical inputs or a complete Flash restore cycle.",
+    "knownGaps": [
+      "An eFuse readout cannot reverse burned bits.",
+      "A bundled full Flash is a captured snapshot, not necessarily a clean factory image."
+    ]
+  },
+  "modelIntegration": {
+    "settings": "Endpoint, model, API key and advanced parameters in application settings; portable JSON, system store or service memory selectable.",
+    "protocols": [
+      "Responses",
+      "Chat Completions",
+      "Anthropic Messages"
+    ],
+    "capabilities": "User-declared; unsupported provider parameters can be rejected by the provider.",
+    "context": "Configurable capacity and compaction; project conversation persisted with project data.",
+    "tools": "Plugin handbooks and scoped project, graph, simulation and image tools; automatic apply requires explicit confirmation and keeps manual-save semantics.",
+    "evidence": "Protocol and workflow fixtures; historical authorized live-provider runs are recorded separately and are not a fresh paid-model acceptance.",
+    "knownGaps": [
+      "No universal provider capability guarantee.",
+      "No arbitrary shell or browser delegation.",
+      "Interrupted or incomplete tool calls are not automatically replayed.",
+      "Linux system secret store and macOS platform paths are not certified by Windows software tests."
+    ]
+  },
+  "combinations": [
+    {
+      "target": "labplus.mpython.esp32s3.v3.0",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Reported intermittent freeze was not fully reproduced; the B sampling race was reproduced and fixed.",
+        "Physical full Flash/restore, mechanical input feel, real Wi-Fi/LAN and UOS actual execution were not certified by the dev292 TicTacToe checks."
+      ]
+    },
+    {
+      "target": "labplus.mpython.esp32.schematic-v2.0.3",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Physical flash/restore and UOS actual execution not repeated at closeout."
+      ]
+    },
+    {
+      "target": "labplus.mpython.esp32.v2.2",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Firmware2.5 profile; historical device evidence is separate. No fresh dev292 physical Flash/restore or mechanical input acceptance."
+      ]
+    },
+    {
+      "target": "dfrobot.unihiker.k10.dfr0992.v1.2",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Physical flash/restore and UOS actual execution not repeated at closeout."
+      ]
+    },
+    {
+      "target": "ledong",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "See installed plugin manifest for exact profile; physical sensors require separate acceptance."
+      ]
+    },
+    {
+      "target": "superboard",
+      "language": "MicroPython",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Virtual board only, no physical firmware."
+      ]
+    },
+    {
+      "target": "stage",
+      "language": "Plugin-defined structured Python subset",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Not a full Scratch/Mind+ compatibility claim; rectangle collision."
+      ]
+    },
+    {
+      "target": "lua-lab",
+      "language": "Lua",
+      "editors": [
+        "code",
+        "blocks",
+        "nodes",
+        "flowchart"
+      ],
+      "simulation": "plugin-declared subset",
+      "host": "windows-x64",
+      "implementationStatus": "implemented-subset",
+      "knownGaps": [
+        "Laboratory plugin, not a hardware firmware toolchain."
+      ]
+    }
+  ],
+  "deferred": [
+    "New boards and extensions",
+    "Arbitrary code conversion and complete additional-language board pipelines",
+    "Full Scratch replacement",
+    "macOS binaries",
+    "UOS actual installation/runtime acceptance",
+    "Complete physical-device flash/restore acceptance"
+  ],
+  "nativeAI": {
+    "distribution": "ai/runtime/lib with ai/runtime/manifest.json and ai/manifest.json; model files under ai/models with their own manifest. No inner runtime/model ZIPs in the installed layout.",
+    "targets": [
+      "windows-x64",
+      "linux-x64"
+    ],
+    "developmentTargets": [
+      "windows-x64",
+      "linux-x64",
+      "macos-x64",
+      "macos-arm64"
+    ],
+    "includeGPU": false,
+    "loadPolicy": "On-demand verified loading, shared installed libraries; isolated inference processes remain independently cancellable. Startup does not load all models or probe GPU engines.",
+    "modelsIncluded": true,
+    "stageIntegration": true,
+    "engines": [
+      "onnxruntime",
+      "llama",
+      "speech"
+    ],
+    "models": [
+      "rwkv7-g1",
+      "pp-ocrv6-det",
+      "pp-ocrv6-rec",
+      "bge-small-zh-int8",
+      "subpixel-x3",
+      "kokoro-zh-en",
+      "whisper-base",
+      "yolo26n"
+    ],
+    "ortSharing": "Windows/Linux CPU generic inference and Sherpa speech share the reviewed ORT core and matching provider bridge; arbitrary provider/host versions cannot be mixed.",
+    "versions": "Exact sources, versions and digests in deps/ai-engines.lock.json, deps/ai-speech.lock.json, deps/ai-runtime.lock.json and deps/ai-models.lock.json.",
+    "compatibility": "Editor WebGL acceleration is independent of CPU/GPU inference packaging. CPU Linux libraries must satisfy the glibc2.28 package policy; macOS development inputs do not imply current binary delivery.",
+    "validation": "dev292 verifies unchanged CPU AI content through package inventory, ABI and privacy audits. Earlier real-model and GPU runs remain historical evidence; this release did not rerun every model or GPU backend.",
+    "gpuSupport": {
+      "distribution": "Source build recipes and code adapters retained; default releases do not carry GPU inference libraries.",
+      "recipe": "deps/recipes/ai-engines/GPU-SOURCE.md",
+      "option": "SF_AI_GPU=ON and matching --include-ai-gpu staging/packaging",
+      "requirement": "Build only required backends against compatible host, provider, device driver and SDK versions; untested combinations are not certified."
+    },
+    "knownGaps": [
+      "COCO80 object detection does not recognize arbitrary game characters, screenshots or categories.",
+      "Model generation and speech results depend on selected model, input and budget; no universal accuracy guarantee.",
+      "Linux/macOS runtime acceptance is not inferred from Windows model checks."
+    ]
+  }
+}

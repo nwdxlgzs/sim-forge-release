@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0-dev.292",
+  "preparedDate": "2026-12-01",
+  "aiProfile": "cpu",
+  "assets": [
+    {
+      "name": "sim-forge-windows-x64-0.1.0-dev.292.zip",
+      "bytes": 828462985,
+      "sha256": "d41c67bf9f955d404cc1e8d9bbb15923eef137b8d2736d46d3c8769187166578",
+      "platform": "windows-x64"
+    },
+    {
+      "name": "sim-forge-windows-x64-0.1.0-dev.292-setup.exe",
+      "bytes": 630931767,
+      "sha256": "6beb827c5b585861d0e3f99f7d7aa44bd1b55e5a76a47517f1d9b659aa4bbd0c",
+      "platform": "windows-x64"
+    },
+    {
+      "name": "sim-forge-linux-x64-0.1.0-dev.292.zip",
+      "bytes": 1161817852,
+      "sha256": "d57c42b541cbe700b77dcfb7caf3cf720f3332568c33bdcf354291eb1e36f81c",
+      "platform": "linux-x64"
+    },
+    {
+      "name": "sim-forge-linux-x64-0.1.0-dev.292.deb",
+      "bytes": 996358074,
+      "sha256": "83d5e7b25ce1aa5fb985d5eb69ae516276b9f29ecbba8ab361adeee8454351fb",
+      "platform": "linux-x64"
+    }
+  ],
+  "verification": {
+    "windows": "actual CEF, relocated ZIP, installation and uninstallation checked",
+    "linux": "cross-built; ELF/glibc 2.28, ZIP/deb contents and permissions checked; UOS V20E runtime not tested"
+  }
+}
