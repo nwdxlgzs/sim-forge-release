@@ -1,12 +1,13 @@
 # 文档目录
 
-核对日期：2026-12-01；当前待审核版本 **0.1.0-dev.293**。本仓库只提供公开文档及发行管理，源代码、内部开发记录和设备私有备份不在此仓库。
+核对日期：2026-12-01；当前待审核Linux deb修订 **0.1.0-dev.293.1**，其他应用包为已发布dev.293。本仓库只提供公开文档及发行管理，源代码、内部开发记录和设备私有备份不在此仓库。
 
 | 内容 | 入口 |
 | --- | --- |
 | 产品与开始使用 | [首页](../README.md) |
 | 工程、四种编程方式、运行、设置与排错 | [使用指南](../packaging/USAGE.md) |
 | Linux ZIP/deb、沙箱与图形回退 | [安装与启动](../packaging/linux/TRIAL.md) |
+| Linux桌面快捷方式修订 | [dev.293.1说明](releases/dev293.1.md) / [SHA-256](releases/dev293.1-SHA256SUMS.txt) |
 | 当前变化、升级、附件和校验 | [dev.293发布说明](releases/dev293.md) / [SHA-256](releases/dev293-SHA256SUMS.txt) |
 | 平台与已知限制 | [支持说明](../SUPPORT.md) / [机器可读矩阵](../packaging/support-matrix.json) |
 | 舞台与本地AI | [舞台指南](../plugin-sources/stage/docs/README.md) / [AI指南](../plugin-sources/stage/docs/AI.md) |

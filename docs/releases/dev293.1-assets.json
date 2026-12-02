@@ -1,0 +1,21 @@
+{
+  "version": "0.1.0-dev.293.1",
+  "baseApplicationVersion": "0.1.0-dev.293",
+  "preparedDate": "2026-12-02",
+  "aiProfile": "cpu",
+  "assets": [
+    {
+      "name": "sim-forge-linux-x64-0.1.0-dev.293.1.deb",
+      "bytes": 996404716,
+      "sha256": "e55fde9f39fe250ea80cbbf881b274c65fad106d7aba2b5c1ff6cf28bfc28e49",
+      "platform": "linux-x64"
+    }
+  ],
+  "verification": {
+    "scope": "packaging-only",
+    "actualDesktopFileAndPostinstChainTestedInIsolatedShell": true,
+    "linuxInstalled": false,
+    "linuxRuntimeExecuted": false,
+    "unchangedApplicationFiles": 171
+  }
+}
