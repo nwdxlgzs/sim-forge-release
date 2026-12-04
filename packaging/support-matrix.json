@@ -1,14 +1,13 @@
 {
   "schemaVersion": 1,
-  "stage": "release-closeout-feature-frozen",
+  "stage": "stable",
   "releaseScope": {
-    "version": "0.1.0-dev.293",
-    "date": "2026-12-01",
-    "decision": "CPU distribution; block replacement and bidirectional insertion, atomic drop settlement, node/flow gesture cancellation and zoom stability.",
-    "authority": "PLAN.MD sections13.314-13.316; docs/releases/dev293.md.",
+    "version": "1.0.0",
+    "date": "2026-12-04",
+    "decision": "Stable CPU distribution; centered Native caption icons with distinct maximize/restore shapes and fractional-DPI representations. Existing supported capabilities and explicit limitations retained.",
+    "authority": "PLAN.MD section13.327; docs/releases/1.0.0.md.",
     "evidence": "Each immutable archive contains its own validation.json. Repository documentation was reviewed after release; historical reports retain their original input scope.",
-    "fullIdeaCompleted": false,
-    "latestLinuxPackagingRevision": "0.1.0-dev.293.1"
+    "fullIdeaCompleted": false
   },
   "hosts": {
     "windows-x64": {
@@ -26,9 +25,7 @@
       ],
       "validation": "Cross-built, archive bytes and direct ELF ABI checked; not installed or run on UOS V20E.",
       "libc6Minimum": "2.28",
-      "launcher": "Default sandbox and normal GPU; one diagnosed sandbox retry, one tested GPU-blocklist bypass, then SwiftShader software fallback.",
-      "packagingRevision": "0.1.0-dev.293.1",
-      "shortcutValidation": "Actual file creation and postinst chain in isolated POSIX shell; not installed on UOS."
+      "launcher": "Default sandbox and normal GPU; one diagnosed sandbox retry, one tested GPU-blocklist bypass, then SwiftShader software fallback."
     },
     "macos-x64": {
       "delivery": "Source and recipes only",
@@ -59,7 +56,16 @@
     ],
     "wasmedgeShipped": false,
     "productRequiresHostPythonOrNode": false,
-    "nativeToolchain": "Hash-checked native LLVM archive, prepared lazily when required; no complete C/C++ deployment promise for every board."
+    "nativeToolchain": "Hash-checked native LLVM archive, prepared lazily when required; no complete C/C++ deployment promise for every board.",
+    "documentEditors": {
+      "plugins": [
+        "simforge.flowchart",
+        "simforge.mindmap"
+      ],
+      "execution": false,
+      "projectUndo": 20,
+      "markdownImport": "headings and nested lists; mindmap only"
+    }
   },
   "editorBuffers": {
     "views": [
@@ -310,6 +316,24 @@
       "COCO80 object detection does not recognize arbitrary game characters, screenshots or categories.",
       "Model generation and speech results depend on selected model, input and budget; no universal accuracy guarantee.",
       "Linux/macOS runtime acceptance is not inferred from Windows model checks."
-    ]
+    ],
+    "userModels": {
+      "perPlugin": true,
+      "configuration": "settings.json/pluginInference",
+      "local": [
+        "GGUF",
+        "ONNX"
+      ],
+      "remoteProtocols": [
+        "responses",
+        "chat-completions",
+        "anthropic-messages"
+      ],
+      "detectionAdapters": [
+        "end-to-end-xyxy",
+        "yolo-cxcywh"
+      ],
+      "arbitraryModelCompatibility": false
+    }
   }
 }

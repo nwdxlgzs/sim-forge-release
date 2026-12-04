@@ -153,3 +153,7 @@ ai_speak("你好，欢迎来到模拟工坊。", 3, 1.0)
 ### 轻量嵌入模型
 
 默认采用BGE Small 中文模型的INT8 ONNX（约23.9MB），词表及配置共约0.12MB，取CLS向量并做L2归一化，仍输出512维；不再携带原DistilUSE约137.9MB的权重与投影。既可输入中文，也可输入英文；跨语言语义对齐能力需按实际场景评估，不承诺原DistilUSE的多语言性能。`multilingual-embedding`旧模型名映射到`bge-small-zh-int8`，函数接口和512维向量接口保留。模型来源与MIT许可记录见`ai/embedding.source.json`及模型目录的LICENSE.txt。
+
+## 自定义模型
+
+舞台工具栏的“配置插件 AI 模型”管理外部LLM、本地GGUF和ONNX模型，设置按插件存入应用settings.json，不写入工程。密钥只由Native持有，程序使用模型ID。使用ai_use_text_model(model)或ai_use_detection_model(model)选择模型，ai_models()列出当前可用项。检测模型须配置匹配的输入宽高、输入名称、输出布局和标签；相同类别顺序可沿用插件默认标签。新增配置在下次运行生效。
