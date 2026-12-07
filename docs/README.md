@@ -1,17 +1,17 @@
 # 文档目录
 
-核对日期：2026-12-04。当前 **1.0.0 正式版** 的 Release 保持草稿，供审核。这里只提供公开资料和发行管理；源码与内部记录不在本仓库。
+核对日期：2026-12-07。当前 **1.0.1 稳定维护版** 的 Release 保持草稿，供审核。这里只提供公开资料和发行管理；源码与内部记录不在本仓库。
 
 | 内容 | 入口 |
 | --- | --- |
 | 产品、开始使用与当前状态 | [首页](../README.md) |
-| 当前改动、四个成品与校验 | [1.0.0](releases/1.0.0.md) / [SHA-256](releases/1.0.0-SHA256SUMS.txt) / [附件清单](releases/1.0.0-assets.json) |
+| 当前改动、四个成品与校验 | [1.0.1](releases/1.0.1.md) / [SHA-256](releases/1.0.1-SHA256SUMS.txt) / [附件清单](releases/1.0.1-assets.json) |
 | 工程、四种编程方式、运行与设置 | [使用指南](../packaging/USAGE.md) |
 | Linux ZIP/deb、沙箱与图形回退 | [安装与启动](../packaging/linux/TRIAL.md) |
 | 当前能力与验收边界 | [支持说明](../SUPPORT.md) / [支持矩阵](../packaging/support-matrix.json) |
 | 工程素材、资源 TAB、工程包 | [资源 TAB](project-media.md) / [工程包与素材迁移](project-portability.md) |
 | 课堂 AI、模型配置 | [课堂临时配置](classroom-ai.md) / [额外模型](custom-inference-models.md) |
-| 纯文档创作 | [流程图与思维导图](document-editing.md) |
+| 纯文档创作 | [流程图与思维导图](document-editing.md) / [思维导图插件](../plugin-sources/mindmap/docs/README.md) |
 | 窗口顶栏与故障退出 | [Native 顶栏](native-titlebar.md) |
 | 图形编辑与剪贴 | [可视化操作](visual-editing.md) / [剪贴板](../modules/plugins/VISUAL-CLIPBOARD.md) |
 | 舞台和本地 AI | [舞台指南](../plugin-sources/stage/docs/README.md) / [AI 指南](../plugin-sources/stage/docs/AI.md) |
