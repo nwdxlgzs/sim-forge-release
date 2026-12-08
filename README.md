@@ -4,7 +4,7 @@
 
 以工程为中心的编程与模拟环境：在代码编程、积木编程、节点编程和流程图编程之间协同编辑，连接硬件仿真、舞台创作和 AI 助手。
 
-本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。本次 1.0.1 不附介绍视频；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
+本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。1.0.1 草稿附 2K 宣传视频和独立中文字幕；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
 
 [文档目录](docs/README.md) · [使用指南](packaging/USAGE.md) · [舞台与本地 AI](plugin-sources/stage/docs/AI.md) · [版本说明](CHANGELOG.md) · [平台与已知限制](SUPPORT.md) · [发布管理](RELEASING.md)
 
