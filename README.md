@@ -4,7 +4,7 @@
 
 以工程为中心的编程与模拟环境：在代码编程、积木编程、节点编程和流程图编程之间协同编辑，连接硬件仿真、舞台创作和 AI 助手。
 
-本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。1.0.1 草稿附 2K 宣传视频和独立中文字幕；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
+本仓库用于公开文档和发行管理，不包含 sim-forge 源码。安装包、便携压缩包及校验文件先保存于 **Draft Release**，经审核后手动发布。已发布的 1.0.1 附 2K 宣传视频和独立中文字幕；已发布的历史版本保持原样。第三方依赖的许可与归属见发行包内 `licenses.zip`。
 
 [文档目录](docs/README.md) · [使用指南](packaging/USAGE.md) · [舞台与本地 AI](plugin-sources/stage/docs/AI.md) · [版本说明](CHANGELOG.md) · [平台与已知限制](SUPPORT.md) · [发布管理](RELEASING.md)
 
@@ -12,11 +12,11 @@
 
 ## 当前版本
 
-**1.0.1 稳定维护版 · 2026-12-07，Release 草稿待审核**。Windows x64 安装程序和 ZIP、Linux x64 deb 和 ZIP 四份 CPU 成品已完成验证。GitHub Release 保持 Draft，审核发布后才可公开下载。
+**1.0.2 稳定维护版 · 2026-12-10，Release 草稿待审核**。提供 Windows x64 安装程序和 ZIP、Linux x64 deb 和 ZIP 四份 CPU 成品。草稿供仓库管理者审核，发布后才可公开下载。
 
-本版修正仿真键位设置、舞台程序输出间距和工程包加密选项布局；思维导图采用均衡分支与共用干线，音视频资源 TAB 改用统一播放器。已有思维导图在明确升级插件目标后，可点击“排版”应用新布局。
+本版修复积木自动重排造成的瞬移、异步刷新打断拖动或覆盖编辑，以及缩放和滚动时积木偏离指针的问题。保留手动位置，只为操作新产生的游离片段找空位；默认仍为手动保存，共用最近20步文件撤销。
 
-Windows 实际 CEF 定向回归、ZIP 搬迁和安装/卸载通过；Linux 交叉构建、ELF/glibc 2.28 和 ZIP/deb 内容检查通过，尚未在 UOS V20E 实机运行。本轮未重跑完整功能矩阵。详情见[1.0.1 说明](docs/releases/1.0.1.md)、[SHA-256](docs/releases/1.0.1-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.1-assets.json)。
+Windows 实际 CEF 的积木、节点、流程图定向回归通过，正式 ZIP 搬迁复验及安装/卸载通过。CEF 测试使用合成指针事件，未计实体鼠标验收。Linux 完成交叉构建、ELF/glibc 2.28 和 ZIP/deb 内容核验，尚未在 UOS V20E 实机运行；本轮未重跑完整功能矩阵。详情见[1.0.2 说明](docs/releases/1.0.2.md)、[SHA-256](docs/releases/1.0.2-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.2-assets.json)。
 
 ## 可以做什么
 
@@ -30,7 +30,7 @@ Windows 实际 CEF 定向回归、ZIP 搬迁和安装/卸载通过；Linux 交�
 
 ## 开始使用
 
-1. 从已发布的 Release 选择与系统对应的安装包或 ZIP；1.0.1 当前保存在草稿中，供仓库管理者审核。
+1. 从已发布的 Release 选择与系统对应的安装包或 ZIP；1.0.2 当前保存在草稿中，供仓库管理者审核。
 2. 安装，或将 ZIP 完整解压至可写目录。Linux ZIP 的启动方式见使用指南。
 3. 新建工程，选择插件目标、模板及父目录；以后打开 `simforge.project.json` 恢复工程。
 4. 编辑后按 **Ctrl+S** 手动保存；**F5** 运行，**Shift+F5** 停止。运行使用开始时冻结的快照。
@@ -53,4 +53,4 @@ Windows 实际 CEF 定向回归、ZIP 搬迁和安装/卸载通过；Linux 交�
 | 插件语言服务 | [语言服务协议](packaging/PLUGIN-LANGUAGES.md) |
 | 启动性能与中性交付 | [性能及隐私说明](packaging/PERFORMANCE-AND-PRIVACY.md) |
 
-当前准备的版本为 1.0.1 稳定维护版，Release 待审核发布。四种编程方式不保证任意源码和任意语言无损互转；舞台也不等同于完整 Scratch/Mind+ 替代。平台验证范围以具体 Release 说明为准。
+当前准备的版本为 1.0.2 稳定维护版，Release 待审核发布。四种编程方式不保证任意源码和任意语言无损互转；舞台也不等同于完整 Scratch/Mind+ 替代。平台验证范围以具体 Release 说明为准。

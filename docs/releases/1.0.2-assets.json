@@ -1,0 +1,30 @@
+{
+  "version": "1.0.2",
+  "sourceSha256": "d649ba5b8fec01d9a57962f498ab322e6febbcfe926ee1e340d1d0126c2b0a7e",
+  "artifacts": [
+    {
+      "name": "sim-forge-windows-x64-1.0.2.zip",
+      "platform": "windows-x64",
+      "bytes": 829662766,
+      "sha256": "541e86954ad1465667edb23d2eb92d055708e65cc1047f0cc0517328861dffc3"
+    },
+    {
+      "name": "sim-forge-windows-x64-1.0.2-setup.exe",
+      "platform": "windows-x64",
+      "bytes": 631989219,
+      "sha256": "25ddd1be4dc01c30fc2de8366cd869ff245316b2f25f0a8d443424e2e0b6fcb5"
+    },
+    {
+      "name": "sim-forge-linux-x64-1.0.2.zip",
+      "platform": "linux-x64",
+      "bytes": 1166670185,
+      "sha256": "dbfc147d0c544dcfea637fef3b5c19c5552cb027bc39ed0c361eb5d36c5fd32a"
+    },
+    {
+      "name": "sim-forge-linux-x64-1.0.2.deb",
+      "platform": "linux-x64",
+      "bytes": 1001208616,
+      "sha256": "a0d258c5908ecf5160315e206efbef764452a554867082f5f5dc27faa2a35207"
+    }
+  ]
+}

@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "stage": "stable",
   "releaseScope": {
-    "version": "1.0.1",
-    "date": "2026-12-07",
-    "decision": "Stable CPU maintenance release: responsive simulation bindings and bundle encryption, stage output spacing, balanced plugin mindmap layouts and refined media controls.",
-    "authority": "PLAN.MD section13.329; docs/releases/1.0.1.md.",
+    "version": "1.0.2",
+    "date": "2026-12-10",
+    "decision": "Stable CPU maintenance release: preserve authored block placement, cancel stale gestures, retain live workspaces during asynchronous updates, and track the pointer across zoom/scroll.",
+    "authority": "PLAN.MD section13.332; docs/releases/1.0.2.md.",
     "evidence": "Each immutable archive contains its own validation.json. Repository documentation was reviewed after release; historical reports retain their original input scope.",
     "fullIdeaCompleted": false
   },
