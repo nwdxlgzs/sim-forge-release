@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "stage": "stable",
   "releaseScope": {
-    "version": "1.0.2",
-    "date": "2026-12-10",
-    "decision": "Stable CPU maintenance release: preserve authored block placement, cancel stale gestures, retain live workspaces during asynchronous updates, and track the pointer across zoom/scroll.",
-    "authority": "PLAN.MD section13.332; docs/releases/1.0.2.md.",
+    "version": "1.0.3",
+    "date": "2026-12-11",
+    "decision": "Stable CPU maintenance release: rolling serial viewport, conservative sensor filtering across edits and snapshots, numeric RGB, scalar-to-text drop conversion, and repeatable elif editing.",
+    "authority": "PLAN.MD section13.334; docs/releases/1.0.3.md.",
     "evidence": "Each immutable archive contains its own validation.json. Repository documentation was reviewed after release; historical reports retain their original input scope.",
     "fullIdeaCompleted": false
   },

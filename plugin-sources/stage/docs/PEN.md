@@ -4,7 +4,7 @@
 
 `pen_down()`在当前位置画点，以后移动留下圆头线段；`pen_up()`抬笔。重复调用落笔仍会画点。`pen_size(value)`和`change_pen_size(value)`将粗细限制在1～1200像素，`pen_width()`读取当前粗细。初值保留本插件原有的3像素、`#4c97ff`。笔迹会按粗细扩展的舞台边界裁剪，远离舞台的线段不会分配无用图元。
 
-`pen_colour("#RRGGBB")`设置RGB并将透明度重置为0，也可使用RGB拼接积木。`set_pen_parameter(parameter,value)`设置属性，`change_pen_parameter(parameter,value)`增加属性，`pen_parameter(parameter)`读取属性。属性由插件提供中文菜单：`color`（色相）、`saturation`（饱和度）、`brightness`（亮度）、`transparency`（透明度）。也接受对应中文名称，允许文本表达式动态选择；未知名称报错。色相按100循环，其他属性限制在0～100。透明度0为不透明、100为全透明，RGB按HSV转换后量化到8位颜色。修改属性只影响此后笔迹，不重绘已经留下的内容。
+`pen_colour(0xRRGGBB)`或`pen_colour("#RRGGBB")`设置RGB并将透明度重置为0，也可使用RGB拼接积木。`set_pen_parameter(parameter,value)`设置属性，`change_pen_parameter(parameter,value)`增加属性，`pen_parameter(parameter)`读取属性。属性由插件提供中文菜单：`color`（色相）、`saturation`（饱和度）、`brightness`（亮度）、`transparency`（透明度）。也接受对应中文名称，允许文本表达式动态选择；未知名称报错。色相按100循环，其他属性限制在0～100。透明度0为不透明、100为全透明，RGB按HSV转换后量化到8位颜色。修改属性只影响此后笔迹，不重绘已经留下的内容。
 
 `pen_stamp()`把当前图片或矢量造型复制到共享画笔层，保留当时的位置、旋转、大小、镜像和虚像透明度。隐藏角色也可盖章；图章不是新角色，不响应输入，不参与角色碰撞，也没有独立脚本。图章透明度来自角色虚像，不使用画笔透明度。后续移动、换造型、删除克隆不会改变原图章。完全透明或完全在舞台外的图章没有可见结果，不占图元额度。
 
