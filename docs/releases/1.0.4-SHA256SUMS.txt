@@ -1,0 +1,4 @@
+5a333d0a4437f869deb3ba1dc9caa4da5eab302055e771d04dadb635b4a18b57  sim-forge-windows-x64-1.0.4.zip
+34b9dff0db92575d03787ed126bd7e736228dfb1c8e4f3edf3c04ce0187819d6  sim-forge-windows-x64-1.0.4-setup.exe
+3f7a7f8c0646d2594c0dba022626d588200e7a7ee268f0609482337641674c75  sim-forge-linux-x64-1.0.4.zip
+63d6110bbe015149c76e5a1ff285ff777f36bfff45a3f2fd8c80618d76a4ac7a  sim-forge-linux-x64-1.0.4.deb

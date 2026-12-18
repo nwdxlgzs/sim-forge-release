@@ -12,11 +12,9 @@
 
 ## 当前版本
 
-**1.0.3 稳定维护版 · 2026-12-11，Release 草稿待审核**。提供 Windows x64 安装程序和ZIP、Linux x64 deb和ZIP四份CPU成品，审核发布后才可公开下载。
+**1.0.4 稳定维护版 · 2026-12-18，草稿待审核。** 舞台默认文本模型升级为百度 ERNIE 4.5 0.3B，修复流程图意外重排和积木替换后落点过远的问题。本版提供 Windows x64 安装程序和 ZIP、Linux x64 deb 和 ZIP 四份 CPU 成品。
 
-本版修复串口循环显示的滚动定位、便捷传感器漏识别、RGB数值连接、数字/布尔拖入文本的自动转换，以及多elif编辑和舞台源码导入。默认仍为手动保存、最近20步文件撤销。舞台RGB返回值改为整数，旧工程迁移说明见发布说明。
-
-Windows实际CEF定向回归、正式ZIP搬迁复验及安装/卸载通过；使用合成指针事件，不计实体鼠标验收。Linux交叉编译、ELF/glibc2.28与ZIP/deb内容核验通过，尚未在UOS V20E实机运行；本轮未重跑完整功能矩阵。详情见[1.0.3说明](docs/releases/1.0.3.md)、[SHA-256](docs/releases/1.0.3-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.3-assets.json)。
+Windows CEF 专项与便携包搬迁复验已完成。Linux 已核对交叉编译产物和 ZIP/deb，实机启动仍待验证。详情见 [1.0.4 发布说明](docs/releases/1.0.4.md)、[SHA-256](docs/releases/1.0.4-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.4-assets.json)。公开下载当前可选择已发布的 1.0.3。
 
 ## 可以做什么
 
@@ -30,7 +28,7 @@ Windows实际CEF定向回归、正式ZIP搬迁复验及安装/卸载通过；使
 
 ## 开始使用
 
-1. 从已发布的 Release 选择与系统对应的安装包或 ZIP；1.0.2 当前保存在草稿中，供仓库管理者审核。
+1. 从已发布的 Release 选择与系统对应的安装包或 ZIP。
 2. 安装，或将 ZIP 完整解压至可写目录。Linux ZIP 的启动方式见使用指南。
 3. 新建工程，选择插件目标、模板及父目录；以后打开 `simforge.project.json` 恢复工程。
 4. 编辑后按 **Ctrl+S** 手动保存；**F5** 运行，**Shift+F5** 停止。运行使用开始时冻结的快照。

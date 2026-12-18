@@ -293,7 +293,7 @@
       "speech"
     ],
     "models": [
-      "rwkv7-g1",
+      "ernie-4.5-0.3b",
       "pp-ocrv6-det",
       "pp-ocrv6-rec",
       "bge-small-zh-int8",

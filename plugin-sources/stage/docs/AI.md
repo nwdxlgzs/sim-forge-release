@@ -6,7 +6,7 @@
 
 | 模型选择值 | 内容 |
 | --- | --- |
-| `rwkv7-g1` | RWKV7-G1 0.1B Q4_K_M，GGUF 社区量化制品，适合轻量文本体验 |
+| `ernie-4.5-0.3b` | ERNIE 4.5 0.3B Q4_K_M，GGUF 社区量化制品，适合轻量文本体验 |
 | `pp-ocrv6-rec` | Paddle 官方 PP-OCRv6 tiny 中英文文字识别 ONNX |
 | `pp-ocrv6-det` | Paddle 官方 PP-OCRv6 tiny 文字检测 ONNX |
 | `bge-small-zh-int8` | BGE Small INT8约24MB，CLS池化、L2归一化，512维；旧名multilingual-embedding兼容 |
@@ -26,7 +26,7 @@ ai_show_image(picture)
 
 `ai_load(model)` / `ai_unload(model)` / `ai_loaded(model)` 管理上述模型；加载积木带名称选择。`ai_timeout(seconds)` 设置单次后台任务时限，默认 60 秒，可选 1～3600 秒；超时后的工作进程被终止，需停止并重新运行。
 
-`ai_generate(prompt, tokens, temperature)` 返回文本。默认上下文 2048 token，提示与输出之和须在其内；当前为独立生成，无隐式聊天记录，历史对话请通过 ai_chat 的统一消息数组提供。温度 0 为贪心生成。小模型的知识和指令遵循能力有限。
+`ai_generate(prompt, tokens, temperature)` 返回文本。默认上下文 2048 token，提示与输出之和须在其内；当前为独立生成，无隐式聊天记录，历史对话请通过 ai_chat 的统一消息数组提供。温度 0 为贪心生成。ERNIE 4.5 0.3B 由舞台插件按模型随附模板组装消息。旧工程的 `rwkv7-g1` 选择值会在舞台插件中映射到 `ernie-4.5-0.3b`，无需重新下载旧模型。小模型的知识和指令遵循能力有限。
 
 `ai_ocr(image)` 检测后逐行识别；当前检测后处理为轴对齐文本区域，倾斜/旋转、多栏复杂版式效果有限。`ai_ocr_line(image)` 直接识别一条文字。支持插件 `assets/*.png` 或冻结运行快照中的 `resources/media/*.png`，不读取工程之外的任意路径。单图 PNG ≤2MiB、尺寸 ≤2048×2048，快照 PNG 总计 ≤4MiB；超额素材只在调用 AI 读取它时报错，不影响普通舞台运行。
 
@@ -68,7 +68,7 @@ ai_speak("Welcome to the studio.", 0, 1.0)  # 合成并播放
 
 AI 运行库位于应用 `ai/runtime` 的共享库池；模型位于 `ai/models/<模型>`。均是普通文件，外层交付 ZIP 对 AI 文件使用 Store，启动或加载时无需解压缓存。原始上游下载归档只用于依赖准备与来源校验。各模型逐文件校验，并回传加载进度；语音、张量和文本生成由同一 broker 的独立通道同时执行，互不等待同一串行队列。Windows/Linux CPU运行库共用ORT host及对应Provider桥。
 
-文本模型为 RWKV7-G1 0.1B Q4_K_M。`ai_generate(prompt, tokens, temperature)` 接受普通用户文本，平台按模型自带聊天模板格式化；无模板时使用插件 `ai/models.json` 声明的模板。`ai_chat(messages, tokens, temperature)` 的 messages 是 JSON 数组，每条包含 `role`（system/user/assistant）和文本 `content`。请勿再手写 `User:` / `Assistant:` 模板。生成期间，程序输出区逐步更新文字；模型返回的 `<think>` 内容单独折叠显示。未返回思考内容的模型不会显示虚构的思考过程。
+文本模型为 ERNIE 4.5 0.3B Q4_K_M。`ai_generate(prompt, tokens, temperature)` 接受普通用户文本，舞台插件按 `ai/models.json` 中的 ERNIE 对话格式组装消息。其他模型仍可使用 GGUF 内嵌模板或其已配置的模板。`ai_chat(messages, tokens, temperature)` 的 messages 是 JSON 数组，每条包含 `role`（system/user/assistant）和文本 `content`。请勿再手写 `User:` / `Assistant:` 模板。生成期间，程序输出区逐步更新文字；模型返回的 `<think>` 内容单独折叠显示。未返回思考内容的模型不会显示虚构的思考过程。
 
 常见物体检测使用 YOLO26n（COCO 80类）。`ai_classify(image)`返回最有把握的物体英文类别，无目标返回空字符串；`ai_confidence()`返回上次最高置信度，无目标为0。`ai_classify_top(image,count)`返回最多1～20个检测物体的JSON数组，无目标为[]，同类多个物体可以各有一条。默认置信度阈值0.25，模型直接输出最多300个xyxy/置信度/类别候选，仅合并IoU>0.95的近乎完全相同框，保留最高分标签；不是开放词汇识别，也不会识别COCO之外的任意物体。RGB居中等比补边、0～1归一化、坐标反投影与类别均在插件中，Native只执行通用图片/张量操作。
 
