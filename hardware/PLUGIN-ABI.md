@@ -8,6 +8,8 @@
 
 包提供 catalog、workbench、示例、API/语言声明、双面 SVG、参数模型及运行模块。移除包后，板型、后端、节点、示例与语言资料都不再出现；工程原文件保留。重复或损坏的包不恢复成另一块内置板。开发资料与私有固件备份不进入 ZIP。
 
+内置示例 `data/examples.json` 的每个文件可声明 `profileSources`，用硬件 Profile 版本号选取同一示例目录内的替代资源。未声明对应版本时使用 `source`。因此同一示例可随屏幕规格使用对应的配色与布局，工程源文件在创建时复制到工程目录。
+
 ## 通用仿真 I/O
 
 新包的 catalog 声明 `runtimeAbi: "simforge.io/4"`，manifest 的 `runtime.abi` 与之相同，`runtime.module` 指向包内入口。新 ABI 不接受 `runtimeKind`。宿主不要求新包提供 `mpython.py`、`machine.py` 或另一块板的固件 API。
@@ -19,6 +21,8 @@ dev125 起版本1～3包在发现阶段明确拒绝，catalog与manifest混用�
 观察schemaVersion:3仅在state.outputs中发布声明的输出。支持boolean/integer/number/string/buffer/signal；每通道定义索引、类型、初值、断连值和停止策略。buffer包含sequence和dataBase64，signal包含值及最近256个连续变化事件，各自使用虚拟时间。最多64个输出，buffer总计不超过1MiB，文本按UTF-8字节限额；细则见`modules/hardware/OUTPUTS.md`。
 
 `outputPresentation`声明任意多个rasters/colours/audio，引用真实通道，显式尺寸/像素格式/数量；模型通过rasterSurfaces与part.colour绑定位置和灯字节。Native验证绑定和大小，不按板名推断主屏或三颗灯。未装包时catalog为空，测试才显式安装compiled fixture。
+
+`RGB888` 帧缓冲按行存储，每像素依次三个字节 R、G、B，绘图整型颜色为 `0xRRGGBB`。`RGB565_LE` 保留每像素两个字节的原有布局，`MONO_VLSB` 保留纵向位打包。屏幕规格取自本工程选中的硬件 Profile。
 
 ## 插件自有图形操作
 

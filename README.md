@@ -12,9 +12,9 @@
 
 ## 当前版本
 
-**1.0.4 稳定维护版 · 2026-12-18，草稿待审核。** 舞台默认文本模型升级为百度 ERNIE 4.5 0.3B，修复流程图意外重排和积木替换后落点过远的问题。本版提供 Windows x64 安装程序和 ZIP、Linux x64 deb 和 ZIP 四份 CPU 成品。
+**1.0.5 维护版，草稿待审核。** 超级板内置示例默认 800 × 408 RGB888，旧工程按保存的配置运行。课堂积木更新 RGB565 分量输入和条件分支折叠。提供 Windows x64 安装程序和 ZIP、Linux x64 deb 和 ZIP 四份 CPU 成品。
 
-Windows CEF 专项与便携包搬迁复验已完成。Linux 已核对交叉编译产物和 ZIP/deb，实机启动仍待验证。详情见 [1.0.4 发布说明](docs/releases/1.0.4.md)、[SHA-256](docs/releases/1.0.4-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.4-assets.json)。公开下载当前可选择已发布的 1.0.3。
+详情见 [1.0.5 发布说明](docs/releases/1.0.5.md)、[SHA-256](docs/releases/1.0.5-SHA256SUMS.txt)和[附件清单](docs/releases/1.0.5-assets.json)。公开下载可选择已发布的 [1.0.4](docs/releases/1.0.4.md)。
 
 ## 可以做什么
 
